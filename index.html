@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexPrime – The Ultimate Android Experience</title>
+  <meta name="description" content="NexPrime is a powerful Android app built for performance, customization, and seamless user experience. Download the APK and get started today." />
+  <meta name="keywords" content="NexPrime, Android app, APK download, NexPrime app" />
+  <meta property="og:title" content="NexPrime – The Ultimate Android Experience" />
+  <meta property="og:description" content="Download NexPrime APK and unlock a premium Android experience." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon using SVG logo -->
+  <link rel="icon" type="image/svg+xml" href="logo/nexprime-dark-theme.svg" />
+  <link rel="alternate icon" href="logo/nexprime.png" type="image/png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       CSS Custom Properties
+    =========================== */
+    :root {
+      --bg-primary:    #080810;
+      --bg-secondary:  #0d0d1a;
+      --bg-card:       #111122;
+      --bg-card-hover: #161630;
+
+      --accent-1: #22C2FC;
+      --accent-2: #3C86ED;
+      --accent-3: #7C4AE4;
+      --accent-4: #9A34C9;
+
+      --gradient-main:   linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 35%, var(--accent-3) 65%, var(--accent-4) 100%);
+      --gradient-subtle: linear-gradient(135deg, rgba(34,194,252,0.12) 0%, rgba(124,74,228,0.12) 100%);
+      --gradient-glow:   radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124,74,228,0.25) 0%, transparent 70%);
+      --gradient-card:   linear-gradient(145deg, rgba(34,194,252,0.08), rgba(154,52,201,0.08));
+
+      --text-primary:   #f0f0ff;
+      --text-secondary: #a0a0c0;
+      --text-muted:     #606080;
+
+      --border-color:   rgba(124,74,228,0.2);
+      --border-glow:    rgba(34,194,252,0.4);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --shadow-card:  0 4px 30px rgba(0,0,0,0.5);
+      --shadow-glow:  0 0 40px rgba(124,74,228,0.35);
+      --shadow-button:0 4px 24px rgba(60,134,237,0.45);
+    }
+
+    /* ===========================
+       Reset & Base
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    /* ===========================
+       Scrollbar
+    =========================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gradient-main);
+      border-radius: 3px;
+    }
+
+    /* ===========================
+       Utility Classes
+    =========================== */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--gradient-main);
+      border-radius: 1px;
+    }
+
+    /* ===========================
+       Animated Background Orbs
+    =========================== */
+    .orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      animation: orbFloat 12s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #22C2FC, transparent 70%);
+      top: -200px; left: -150px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #7C4AE4, transparent 70%);
+      top: 30%; right: -150px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #9A34C9, transparent 70%);
+      bottom: 10%; left: 30%;
+      animation-delay: -8s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%       { transform: translateY(-40px) scale(1.05); }
+    }
+
+    /* ===========================
+       Navigation
+    =========================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(8, 8, 16, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 2px;
+      background: var(--gradient-main);
+      border-radius: 1px;
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 50px;
+      background: var(--gradient-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff !important;
+      box-shadow: var(--shadow-button);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 8px 32px rgba(60,134,237,0.6);
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* ===========================
+       Hero Section
+    =========================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      z-index: 1;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-glow);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(34,194,252,0.1);
+      border: 1px solid rgba(34,194,252,0.25);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-1);
+      margin-bottom: 24px;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.5); opacity: 0.6; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      animation: fadeInDown 0.6s 0.1s ease both;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 480px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+      animation: fadeInDown 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInDown 0.6s 0.3s ease both;
+    }
+
+    /* Primary Download Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      background: var(--gradient-main);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: var(--shadow-button);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-primary:hover::before { transform: translateX(100%); }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(60,134,237,0.65);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active { transform: translateY(-1px) scale(1); }
+
+    .btn-primary svg { flex-shrink: 0; }
+
+    /* Secondary Button */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: border-color var(--transition), color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-2);
+      color: var(--text-primary);
+      background: rgba(60,134,237,0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+      animation: fadeInDown 0.6s 0.4s ease both;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-meta-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-meta-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-meta-divider {
+      width: 1px;
+      background: var(--border-color);
+      align-self: stretch;
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInRight 0.8s 0.2s ease both;
+    }
+
+    .logo-showcase {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-glow-ring {
+      position: absolute;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      border: 1px solid rgba(124,74,228,0.15);
+      animation: ringRotate 12s linear infinite;
+    }
+
+    .logo-glow-ring::before, .logo-glow-ring::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .logo-glow-ring::before {
+      inset: 20px;
+      border: 1px solid rgba(34,194,252,0.1);
+    }
+
+    .logo-glow-ring::after {
+      inset: -20px;
+      border: 1px solid rgba(154,52,201,0.1);
+    }
+
+    @keyframes ringRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .logo-blob {
+      position: absolute;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(34,194,252,0.12), rgba(124,74,228,0.2), transparent 70%);
+      filter: blur(30px);
+      animation: blobPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes blobPulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%       { transform: scale(1.1); opacity: 1; }
+    }
+
+    .logo-img-wrap {
+      position: relative;
+      z-index: 2;
+      animation: logoFloat 5s ease-in-out infinite;
+    }
+
+    .logo-img-wrap img {
+      width: 340px;
+      height: auto;
+      filter: drop-shadow(0 0 40px rgba(124,74,228,0.5)) drop-shadow(0 0 80px rgba(34,194,252,0.2));
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    /* ===========================
+       Divider
+    =========================== */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+      margin: 0;
+    }
+
+    /* ===========================
+       Features Section
+    =========================== */
+    #features {
+      position: relative;
+      padding: 100px 0;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-card);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      border-color: rgba(124,74,228,0.4);
+      background: var(--bg-card-hover);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-icon svg { width: 26px; height: 26px; }
+
+    .feature-icon-1 { background: linear-gradient(135deg, rgba(34,194,252,0.2), rgba(60,134,237,0.2)); color: var(--accent-1); }
+    .feature-icon-2 { background: linear-gradient(135deg, rgba(60,134,237,0.2), rgba(124,74,228,0.2)); color: var(--accent-2); }
+    .feature-icon-3 { background: linear-gradient(135deg, rgba(124,74,228,0.2), rgba(154,52,201,0.2)); color: var(--accent-3); }
+    .feature-icon-4 { background: linear-gradient(135deg, rgba(154,52,201,0.2), rgba(34,194,252,0.2)); color: var(--accent-4); }
+
+    .feature-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===========================
+       How To Install Section
+    =========================== */
+    #install {
+      position: relative;
+      padding: 100px 0;
+      background: linear-gradient(180deg, transparent, rgba(13,13,26,0.6), transparent);
+      z-index: 1;
+    }
+
+    .install-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .install-text h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .install-text p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+
+    .step-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(34,194,252,0.3);
+      box-shadow: -4px 0 20px rgba(34,194,252,0.1);
+    }
+
+    .step-num {
+      width: 40px; height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(124,74,228,0.4);
+    }
+
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .install-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-mockup {
+      position: relative;
+      width: 260px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      aspect-ratio: 9/19.5;
+      border-radius: 40px;
+      border: 2px solid rgba(124,74,228,0.35);
+      background: #0d0d1a;
+      box-shadow: 0 0 0 6px rgba(124,74,228,0.08), 0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(124,74,228,0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: phoneFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0) rotateX(0deg); }
+      50%       { transform: translateY(-10px) rotateX(2deg); }
+    }
+
+    .phone-notch {
+      width: 100px; height: 28px;
+      background: #080810;
+      border-radius: 0 0 20px 20px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .phone-notch::after {
+      content: '';
+      position: absolute;
+      width: 50px; height: 6px;
+      background: #1a1a2e;
+      border-radius: 3px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .phone-screen-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .phone-logo {
+      width: 80px;
+      opacity: 0.9;
+    }
+
+    .phone-install-bar {
+      width: 80%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .phone-install-progress {
+      height: 100%;
+      width: 0%;
+      background: var(--gradient-main);
+      border-radius: 3px;
+      animation: installProgress 3s ease-in-out infinite;
+    }
+
+    @keyframes installProgress {
+      0%   { width: 0%; }
+      80%  { width: 100%; }
+      100% { width: 100%; }
+    }
+
+    .phone-status-text {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .phone-home-bar {
+      width: 100px; height: 4px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+      margin: 0 auto 16px;
+    }
+
+    /* ===========================
+       Download CTA Banner
+    =========================== */
+    #download-cta {
+      position: relative;
+      padding: 100px 0;
+      z-index: 1;
+    }
+
+    .cta-card {
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(34,194,252,0.1) 0%, rgba(124,74,228,0.15) 60%, rgba(154,52,201,0.1) 100%);
+      border: 1px solid rgba(124,74,228,0.25);
+      padding: 72px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(124,74,228,0.15);
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,194,252,0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .cta-card > p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      position: relative;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      border-radius: 50px;
+      background: var(--gradient-main);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: var(--shadow-button);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary-lg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-primary-lg:hover::before { transform: translateX(100%); }
+
+    .btn-primary-lg:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 50px rgba(60,134,237,0.7);
+      filter: brightness(1.1);
+    }
+
+    .cta-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .cta-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cta-meta-item svg { color: var(--accent-2); }
+
+    /* ===========================
+       Footer
+    =========================== */
+    footer {
+      position: relative;
+      padding: 48px 0;
+      border-top: 1px solid var(--border-color);
+      z-index: 1;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      height: 30px;
+      width: auto;
+    }
+
+    .footer-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .footer-chip svg { color: var(--accent-3); }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--accent-1); }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(124,74,228,0.1);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ===========================
+       Scroll Reveal Animations
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===========================
+       Keyframe Animations
+    =========================== */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(1); opacity: 0; }
+    }
+
+    /* ===========================
+       Responsive
+    =========================== */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { gap: 40px; }
+      .logo-img-wrap img { width: 280px; }
+      .logo-glow-ring { width: 360px; height: 360px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-tagline { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-meta { justify-content: center; }
+      .hero-visual { order: -1; }
+
+      .logo-img-wrap img { width: 200px; }
+      .logo-glow-ring { width: 280px; height: 280px; }
+      .logo-blob { width: 260px; height: 260px; }
+
+      .features-grid { grid-template-columns: 1fr; }
+
+      .install-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .install-visual { order: -1; }
+      .phone-mockup { width: 180px; }
+
+      .cta-card { padding: 48px 24px; }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-copy { text-align: left; }
+    }
+
+    @media (max-width: 480px) {
+      .btn-primary, .btn-secondary, .btn-primary-lg {
+        width: 100%;
+        justify-content: center;
+      }
+      .hero-actions { flex-direction: column; }
+      .cta-buttons { flex-direction: column; }
+    }
+
+    /* ===========================
+       Mobile Nav
+    =========================== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 70px 0 0;
+      background: rgba(8, 8, 16, 0.97);
+      backdrop-filter: blur(24px);
+      z-index: 999;
+      padding: 40px 24px;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      display: block;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .mobile-nav a:hover {
+      background: var(--gradient-subtle);
+      color: var(--text-primary);
+    }
+
+    .mobile-nav .mobile-cta {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 50px;
+      background: var(--gradient-main);
+      font-weight: 700;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ==============================
+       Navigation
+  ============================== -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="NexPrime Home">
+        <img src="logo/nexprime-dark-theme.svg" alt="NexPrime Logo" width="140" height="36" />
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Install</a></li>
+        <li>
+          <a href="https://github.com/NexPrime07/NexPrime" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </li>
+      </ul>
+
+      <a
+        id="nav-download-btn"
+        href="https://github.com/NexPrime07/NexPrime/releases/latest/download/NexPrime.apk"
+        class="nav-cta"
+        aria-label="Download NexPrime APK"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download APK
+      </a>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#features" class="mobile-nav-link">Features</a>
+    <a href="#install" class="mobile-nav-link">How to Install</a>
+    <a href="https://github.com/NexPrime07/NexPrime" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">
+      GitHub Repository
+    </a>
+    <a
+      href="https://github.com/NexPrime07/NexPrime/releases/latest/download/NexPrime.apk"
+      class="mobile-cta"
+      aria-label="Download NexPrime APK"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download APK
+    </a>
+  </nav>
+
+  <main>
+    <!-- ==============================
+         Hero Section
+    ============================== -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- Hero Content -->
+          <div class="hero-content">
+            <div class="hero-badge" role="status">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              Now Available &middot; Android
+            </div>
+
+            <h1 class="hero-title" id="hero-title">
+              The App That<br />
+              <span class="gradient-text">Cancels All</span> Your<br />
+              Subscriptions
+            </h1>
+
+            <p class="hero-tagline">
+              NexPrime is a <strong style="color:var(--text-primary)">free video streaming platform</strong> that lets you watch
+              all your favourite Movies, Series, Dramas &amp; Anime &mdash;
+              completely free. No subscription. No credit card. Ever.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                id="hero-download-btn"
+                href="https://github.com/NexPrime07/NexPrime/releases/latest/download/NexPrime.apk"
+                class="btn-primary"
+                aria-label="Download NexPrime APK, 141 megabytes"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download APK
+                <span style="font-size:0.78em;font-weight:500;opacity:0.85;">141 MB</span>
+              </a>
+
+              <a
+                id="hero-github-btn"
+                href="https://github.com/NexPrime07/NexPrime"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+                aria-label="View NexPrime source code on GitHub"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.263.82-.583 0-.288-.01-1.05-.015-2.06-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.52 11.52 0 0 1 3-.404c1.02.005 2.047.138 3 .404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .32.216.694.825.577C20.565 21.796 24 17.3 24 12 24 5.37 18.63 0 12 0z"/>
+                </svg>
+                View on GitHub
+              </a>
+            </div>
+
+            <div class="hero-meta" role="list" aria-label="App statistics">
+              <div class="hero-meta-item" role="listitem">
+                <span class="hero-meta-value">141<span style="font-size:0.65em">MB</span></span>
+                <span class="hero-meta-label">File Size</span>
+              </div>
+              <div class="hero-meta-divider" aria-hidden="true"></div>
+              <div class="hero-meta-item" role="listitem">
+                <span class="hero-meta-value">v1.0</span>
+                <span class="hero-meta-label">Latest Version</span>
+              </div>
+              <div class="hero-meta-divider" aria-hidden="true"></div>
+              <div class="hero-meta-item" role="listitem">
+                <span class="hero-meta-value">Android</span>
+                <span class="hero-meta-label">Platform</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="logo-showcase">
+              <div class="logo-blob"></div>
+              <div class="logo-glow-ring"></div>
+              <div class="logo-img-wrap">
+                <img
+                  src="logo/nexprime-dark-theme.svg"
+                  alt="NexPrime App Logo"
+                  width="340"
+                  loading="eager"
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ==============================
+         Features Section
+    ============================== -->
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label" aria-hidden="true">Streaming &nbsp;📺</div>
+          <h2 class="section-title" id="features-title">
+            All Your Favourites, <span class="gradient-text">All Free</span>
+          </h2>
+          <p class="section-subtitle">
+            Netflix, Prime, Disney+, Apple TV+ &amp; more &mdash; stream premium content
+            from every major platform, completely free, right inside NexPrime.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- Netflix -->
+          <article class="feature-card reveal" style="transition-delay:0.05s" aria-labelledby="feat1-title">
+            <div class="feature-icon feature-icon-1" aria-hidden="true">
+              <!-- Film / Netflix icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="3"/>
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 class="feature-title" id="feat1-title" style="margin-bottom:0">Netflix</h3>
+              <span style="font-size:0.7rem;padding:2px 8px;border-radius:50px;background:rgba(34,194,252,0.15);color:var(--accent-1);font-weight:700;letter-spacing:0.05em;">FREE</span>
+            </div>
+            <p class="feature-desc">
+              Stream thousands of movies, series, and Netflix Originals &mdash;
+              no subscription required. Watch in HD, anytime, anywhere.
+            </p>
+          </article>
+
+          <!-- Prime Video -->
+          <article class="feature-card reveal" style="transition-delay:0.1s" aria-labelledby="feat2-title">
+            <div class="feature-icon feature-icon-2" aria-hidden="true">
+              <!-- TV screen icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <polyline points="8 21 12 17 16 21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 class="feature-title" id="feat2-title" style="margin-bottom:0">Prime Video</h3>
+              <span style="font-size:0.7rem;padding:2px 8px;border-radius:50px;background:rgba(60,134,237,0.15);color:var(--accent-2);font-weight:700;letter-spacing:0.05em;">FREE</span>
+            </div>
+            <p class="feature-desc">
+              Enjoy Amazon Prime Video's award-winning Originals, blockbuster movies,
+              and live sports &mdash; free of charge, no Prime membership needed.
+            </p>
+          </article>
+
+          <!-- Disney+ -->
+          <article class="feature-card reveal" style="transition-delay:0.15s" aria-labelledby="feat3-title">
+            <div class="feature-icon feature-icon-3" aria-hidden="true">
+              <!-- Star / Disney icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 class="feature-title" id="feat3-title" style="margin-bottom:0">Disney+</h3>
+              <span style="font-size:0.7rem;padding:2px 8px;border-radius:50px;background:rgba(124,74,228,0.15);color:var(--accent-3);font-weight:700;letter-spacing:0.05em;">FREE</span>
+            </div>
+            <p class="feature-desc">
+              Marvel, Star Wars, Pixar, National Geographic &amp; Disney Classics &mdash;
+              the entire Disney+ universe unlocked and free inside NexPrime.
+            </p>
+          </article>
+
+          <!-- Apple TV+ & More -->
+          <article class="feature-card reveal" style="transition-delay:0.2s" aria-labelledby="feat4-title">
+            <div class="feature-icon feature-icon-4" aria-hidden="true">
+              <!-- Layers / More icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 class="feature-title" id="feat4-title" style="margin-bottom:0">Apple TV+ &amp; More 📺</h3>
+              <span style="font-size:0.7rem;padding:2px 8px;border-radius:50px;background:rgba(154,52,201,0.15);color:var(--accent-4);font-weight:700;letter-spacing:0.05em;">FREE</span>
+            </div>
+            <p class="feature-desc">
+              Apple TV+ Originals, HBO, Hulu, Paramount+ and many more premium
+              platforms &mdash; all accessible for free, all in one place.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ==============================
+         How to Install Section
+    ============================== -->
+    <section id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="install-inner">
+
+          <div class="install-text reveal">
+            <div class="section-label" aria-hidden="true">Get Started</div>
+            <h2 id="install-title">
+              Up &amp; Running in<br />
+              <span class="gradient-text">4 Simple Steps</span>
+            </h2>
+            <p>
+              Installing NexPrime from an APK is quick and straightforward.
+              Follow the steps below and you'll be ready in under a minute.
+            </p>
+
+            <ol class="steps-list" aria-label="Installation steps">
+
+              <li class="step-item reveal" style="transition-delay:0.05s">
+                <div class="step-num" aria-hidden="true">1</div>
+                <div class="step-content">
+                  <div class="step-title">Enable Unknown Sources</div>
+                  <div class="step-desc">
+                    Go to <strong>Settings &rarr; Security</strong> (or <strong>Privacy</strong> on newer Android) and enable
+                    <em>Install unknown apps</em> for your browser or file manager.
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item reveal" style="transition-delay:0.1s">
+                <div class="step-num" aria-hidden="true">2</div>
+                <div class="step-content">
+                  <div class="step-title">Download the APK</div>
+                  <div class="step-desc">
+                    Tap the <strong>Download APK</strong> button on this page. The file
+                    (~141&nbsp;MB) will save to your device's Downloads folder.
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item reveal" style="transition-delay:0.15s">
+                <div class="step-num" aria-hidden="true">3</div>
+                <div class="step-content">
+                  <div class="step-title">Open the APK File</div>
+                  <div class="step-desc">
+                    Open your notification shade or Files app, find
+                    <code style="color:var(--accent-1);font-size:0.82em;">NexPrime.apk</code>,
+                    and tap it to begin the installation prompt.
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item reveal" style="transition-delay:0.2s">
+                <div class="step-num" aria-hidden="true">4</div>
+                <div class="step-content">
+                  <div class="step-title">Install &amp; Launch</div>
+                  <div class="step-desc">
+                    Tap <strong>Install</strong> on the Android prompt, wait a moment, then hit
+                    <strong>Open</strong>. That's it &mdash; enjoy NexPrime!
+                  </div>
+                </div>
+              </li>
+
+            </ol>
+          </div>
+
+          <!-- Phone Mockup -->
+          <div class="install-visual reveal" style="transition-delay:0.1s" aria-hidden="true">
+            <div class="phone-mockup">
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen-content">
+                  <img src="logo/nexprime-dark-theme.svg" alt="" class="phone-logo" />
+                  <div class="phone-status-text">Installing NexPrime&hellip;</div>
+                  <div class="phone-install-bar">
+                    <div class="phone-install-progress"></div>
+                  </div>
+                  <div class="phone-status-text" style="color:var(--accent-1)">v1.0 &middot; 141 MB</div>
+                </div>
+                <div class="phone-home-bar"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ==============================
+         Download CTA Section
+    ============================== -->
+    <section id="download-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="section-label" style="justify-content:center" aria-hidden="true">Download Now</div>
+          <h2 id="cta-title">
+            Ready to Try <span class="gradient-text">NexPrime</span>?
+          </h2>
+          <p>
+            Join the growing community of users who've upgraded their Android
+            experience. Free, forever. No ads, no subscriptions.
+          </p>
+          <div class="cta-buttons">
+            <a
+              id="cta-download-btn"
+              href="https://github.com/NexPrime07/NexPrime/releases/latest/download/NexPrime.apk"
+              class="btn-primary-lg"
+              aria-label="Download NexPrime APK, 141 megabytes"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download APK &middot; 141 MB
+            </a>
+          </div>
+
+          <div class="cta-meta" role="list" aria-label="Download details">
+            <div class="cta-meta-item" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Safe &amp; Open Source
+            </div>
+            <div class="cta-meta-item" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Latest Release &middot; v1.0
+            </div>
+            <div class="cta-meta-item" role="listitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              Android 6.0+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================
+       Footer
+  ============================== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <img src="logo/nexprime-dark-theme.svg" alt="NexPrime" width="110" height="28" loading="lazy" />
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            Version 1.0
+          </div>
+          <div class="footer-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            141 MB APK
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a
+            id="footer-github-link"
+            href="https://github.com/NexPrime07/NexPrime"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="NexPrime GitHub Repository"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.263.82-.583 0-.288-.01-1.05-.015-2.06-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.604-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.468-2.38 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.52 11.52 0 0 1 3-.404c1.02.005 2.047.138 3 .404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .32.216.694.825.577C20.565 21.796 24 17.3 24 12 24 5.37 18.63 0 12 0z"/>
+            </svg>
+            GitHub Repository
+          </a>
+          <a
+            id="footer-releases-link"
+            href="https://github.com/NexPrime07/NexPrime/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="NexPrime Releases page"
+          >
+            Releases
+          </a>
+        </div>
+
+      </div>
+
+      <p class="footer-copy">
+        &copy; <span id="footer-year"></span> NexPrime. Built with &hearts; for Android enthusiasts.
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/NexPrime07/NexPrime" target="_blank" rel="noopener noreferrer" style="color:var(--accent-3)">Open Source</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==============================
+       JavaScript
+  ============================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* --- Dynamic year --- */
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      /* --- Navbar scroll state --- */
+      const navbar = document.getElementById('navbar');
+      const onScroll = () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* --- Mobile hamburger --- */
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const mobileNav    = document.getElementById('mobile-nav');
+      let menuOpen = false;
+
+      const toggleMenu = (forceClose) => {
+        menuOpen = forceClose === true ? false : !menuOpen;
+        mobileNav.classList.toggle('open', menuOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(menuOpen));
+
+        const spans = hamburgerBtn.querySelectorAll('span');
+        if (menuOpen) {
+          spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+          spans[1].style.opacity   = '0';
+          spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+        } else {
+          spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        }
+      };
+
+      hamburgerBtn.addEventListener('click', () => toggleMenu());
+      mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(true)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) toggleMenu(true); });
+
+      /* --- Scroll Reveal --- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      /* --- Smooth anchor scroll --- */
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', e => {
+          const target = document.querySelector(anchor.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            const top = target.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* --- Parallax orbs on mouse move --- */
+      const orbs = document.querySelectorAll('.orb');
+      let mouseX = 0, mouseY = 0, currentX = 0, currentY = 0;
+
+      document.addEventListener('mousemove', e => {
+        mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      const animateOrbs = () => {
+        currentX += (mouseX - currentX) * 0.04;
+        currentY += (mouseY - currentY) * 0.04;
+        orbs.forEach((orb, i) => {
+          const depth = (i + 1) * 10;
+          orb.style.transform = `translate(${currentX * depth}px, ${currentY * depth}px)`;
+        });
+        requestAnimationFrame(animateOrbs);
+      };
+      requestAnimationFrame(animateOrbs);
+
+      /* --- Ripple effect on download buttons --- */
+      const addRipple = (btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', function(e) {
+          const rect   = this.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          const size   = Math.max(rect.width, rect.height) * 2;
+          Object.assign(ripple.style, {
+            position:      'absolute',
+            width:         size + 'px',
+            height:        size + 'px',
+            left:          (e.clientX - rect.left - size / 2) + 'px',
+            top:           (e.clientY - rect.top  - size / 2) + 'px',
+            background:    'rgba(255,255,255,0.22)',
+            borderRadius:  '50%',
+            transform:     'scale(0)',
+            pointerEvents: 'none',
+            animation:     'rippleAnim 0.65s ease-out forwards',
+          });
+          this.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 700);
+        });
+      };
+
+      addRipple(document.getElementById('hero-download-btn'));
+      addRipple(document.getElementById('cta-download-btn'));
+      addRipple(document.getElementById('nav-download-btn'));
+
+    })();
+  </script>
+
+</body>
+</html>
